@@ -30,6 +30,7 @@ h2{margin:0 0 10px;font-size:18px;color:#0b4f33}
 .tb ul{list-style:none;margin:0;padding:0}.tb li{font-size:13.5px;font-weight:700;text-align:center;padding:2px 0;border-bottom:1px dashed #eadcb6;word-break:keep-all}.tb li:last-child{border-bottom:0}
 .tb li.hit{background:#ffe066;border-radius:6px}.tb.hit{border-color:#e65100;box-shadow:0 0 0 3px rgba(230,81,0,.25)}
 .foot{text-align:center;color:#7a887f;font-size:12px;padding:6px 0 24px}
+.tb li.chg{color:#1554d1;font-weight:900}
 </style></head><body>
 <header class="hero"><small>분당마라톤클럽 BMC · Since 1999</small><h1>2026 정기총회 &amp; 송년회</h1><p>2026년 12월 5일 (토) 18:30 ~ 21:00<br>플로렌스 가천대점 <b>2층</b></p></header>
 <nav><a href="#place">장소</a><a href="#agenda">순서</a><a href="#seat">좌석배치도</a></nav>
@@ -59,11 +60,12 @@ h2{margin:0 0 10px;font-size:18px;color:#0b4f33}
 </section>
 <div class="foot">분당마라톤클럽 2026 정기총회 &amp; 송년회</div>
 <script>
-const T=[{"n": 1, "names": ["김기정", "최정하", "신재은", "황기성", "이승필", "이영모"]}, {"n": 2, "names": ["김수진", "이은경", "권영주", "류완기", "김매자", "엄현숙"]}, {"n": 3, "names": ["공영서", "박진희", "이동근", "이점우", "최준영", "김종우"]}, {"n": 4, "names": ["박태진", "김기정 가족", "김기정 가족", "허순영", "이금복", "이현서"]}, {"n": 5, "names": ["박종완", "김경희", "차진숙", "김도연", "손혜련", "도지혜"]}, {"n": 6, "names": ["류용석", "류용석 와이프", "류용석 자녀1", "류용석 자녀2", "최현호", "최현호 가족"]}, {"n": 7, "names": ["조명희", "최강진", "안광훈", "김한", "조경필", "권한별"]}, {"n": 8, "names": ["안한선", "박용식", "유성복", "전상수", "김성현"]}, {"n": 9, "names": ["임광성", "송영욱", "강은주", "박상용", "김수지", "백해성"]}];
+const T=[{"n": 1, "names": ["김기정", "최정하", "신재은", "황기성", "이승필", "이영모"]}, {"n": 2, "names": ["김수진", "이은경", "권영주", "류완기", "김매자", "엄현숙"]}, {"n": 3, "names": ["공영서", "박진희", "이동근", "이점우", "최준영", "김종우"]}, {"n": 4, "names": ["박태진", "김기정 가족", "김기정 가족", "허순영", "이금복", "백해성"]}, {"n": 5, "names": ["박종완", "김경희", "차진숙", "김도연", "손혜련", "도지혜"]}, {"n": 6, "names": ["류용석", "류용석 와이프", "류용석 자녀1", "류용석 자녀2", "최현호", "최현호 가족"]}, {"n": 7, "names": ["조명희", "최강진", "안광훈", "김한", "조경필", "권한별"]}, {"n": 8, "names": ["안한선", "박용식", "유성복", "전상수", "김성현"]}, {"n": 9, "names": ["임광성", "송영욱", "강은주", "박상용", "김수지"]}];
+const CHANGED=["김도연","권한별","백해성"];
 const order=[1,2,3,4,5,6,7,8,9];
 const g=document.getElementById('grid');
 order.forEach(n=>{const t=T.find(x=>x.n===n); if(!t) return; const d=document.createElement('div'); d.className='tb'; d.dataset.n=n;
- d.innerHTML='<div class="no">'+n+'</div><ul>'+t.names.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; g.appendChild(d);});
+ d.innerHTML='<div class="no">'+n+'</div><ul>'+t.names.map(x=>'<li'+(CHANGED.includes(x)?' class="chg"':'')+'>'+x+'</li>').join('')+'</ul>'; g.appendChild(d);});
 const q=document.getElementById('q'), f=document.getElementById('found');
 q.addEventListener('input',()=>{const v=q.value.trim(); document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit')); if(!v){f.textContent='';return;}
  const hits=[]; document.querySelectorAll('.tb').forEach(tb=>{let h=false; tb.querySelectorAll('li').forEach(li=>{if(li.textContent.includes(v)){li.classList.add('hit');h=true;}}); if(h){tb.classList.add('hit');hits.push(tb.dataset.n+'번');}});
